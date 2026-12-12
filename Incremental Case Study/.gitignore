@@ -1,0 +1,10 @@
+# Local database credentials
+db.properties
+
+# Compiled Java output
+bin/
+*.class
+
+# Eclipse-generated/local settings
+.settings/
+.metadata/
