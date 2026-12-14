@@ -1,0 +1,13 @@
+CONCURRENT BALANCE DEMO
+Expected balance : 100000
+Unsynchronised   : variable; lost updates may occur
+Synchronized     : 100000
+AtomicLong       : 100000
+
+PLATFORM THREAD POOL
+Tasks=10000, elapsed=<machine-dependent> ms
+
+VIRTUAL THREAD CHECK
+JDK 17: Virtual threads require JDK 21+. Re-run with JDK 21 or later.
+
+Note: Actual elapsed time and unsynchronised result vary per run. Run Main.java to collect your own evidence.
