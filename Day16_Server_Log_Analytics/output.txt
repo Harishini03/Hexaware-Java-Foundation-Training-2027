@@ -1,0 +1,26 @@
+Representative report for the supplied sample file:
+VALID LOGS: 19
+MALFORMED LOGS: 2
+
+FIRST 10 DISTINCT ERROR MESSAGES
+Inventory service unavailable
+Order write failed
+Payment gateway timeout
+Settlement mismatch
+Token validation failed
+
+ERROR COUNT PER HOUR
+2026-12-14 09:00 -> 3
+2026-12-14 10:00 -> 7
+
+AVERAGE RESPONSE TIME BY SERVICE
+auth -> 179.25 ms
+catalog -> 240.00 ms
+order -> 592.00 ms
+payment -> 627.50 ms
+
+MAX RESPONSE (reduce): 1100
+MAX RESPONSE (max): 1100
+SERVICES: auth, catalog, order, payment
+
+Note: The actual malformed count and aggregates are produced from the input file. Timings vary by machine and are not benchmark evidence. This representative output should be checked by running the program.
