@@ -1,0 +1,24 @@
+INVOICE DUE-DATE REPORT (as of 2026-12-14)
+INV-101 | invoice=2026-10-01 | due=2026-10-31 | overdue=44 days
+INV-105 | invoice=2026-11-14 | due=2026-12-14 | overdue=0 days
+INV-102 | invoice=2026-11-01 | due=2026-12-01 | overdue=13 days
+INV-103 | invoice=2026-12-01 | due=2026-12-31 | overdue=0 days
+INV-104 | invoice=2026-12-14 | due=2027-01-13 | overdue=0 days
+
+NEXT WORKING DAY after 2026-12-24 = 2026-12-29
+
+TIME-ZONE CONVERSION
+UTC = 2026-12-14T06:00Z
+Asia/Kolkata = 2026-12-14T11:30+05:30[Asia/Kolkata]
+America/New_York = 2026-12-14T01:00-05:00[America/New_York]
+Instant represents a point on the UTC timeline; LocalDateTime has no zone/offset.
+
+FORMATTED DATE: 14 Dec 2026
+Invalid date handled: 31-02-2026
+
+FUNCTIONAL INTERFACES
+Supplier date: 2026-12-14
+Reminder: INV-101 due 2026-10-31
+Reminder: INV-102 due 2026-12-01
+
+Note: Representative output; execute Main.java to capture the actual local run. The report sorts by overdue days descending; equal values may retain source order.
