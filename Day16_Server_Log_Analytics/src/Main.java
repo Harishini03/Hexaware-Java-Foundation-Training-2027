@@ -38,7 +38,7 @@ public class Main {
 
         System.out.println("\nFIRST 10 DISTINCT ERROR MESSAGES");
         logs.stream().filter(e -> e.level().equalsIgnoreCase("ERROR"))
-            .map(LogEntry::message).distinct().sorted().limit(10).forEach(System.out::println);
+            .flatMap(e -> Stream.of(e.message())).distinct().sorted().limit(10).forEach(System.out::println);
 
         System.out.println("\nERROR COUNT PER HOUR");
         Map<String, Long> perHour = logs.stream().filter(e -> e.level().equalsIgnoreCase("ERROR"))
