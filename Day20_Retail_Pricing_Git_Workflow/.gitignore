@@ -1,0 +1,22 @@
+# Java
+*.class
+out/
+target/
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pem
