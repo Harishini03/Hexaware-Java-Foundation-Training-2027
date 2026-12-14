@@ -1,0 +1,20 @@
+2026-12-14 09:00:01|INFO|auth|42|Login accepted
+2026-12-14 09:01:12|ERROR|payment|840|Payment gateway timeout
+2026-12-14 09:02:03|WARN|catalog|110|Slow product lookup
+2026-12-14 09:03:14|ERROR|order|620|Order write failed
+2026-12-14 09:04:20|ERROR|payment|920|Payment gateway timeout
+2026-12-14 09:05:31|INFO|catalog|70|Product list loaded
+2026-12-14 10:00:10|ERROR|auth|300|Token validation failed
+2026-12-14 10:01:45|INFO|order|180|Order created
+2026-12-14 10:02:55|ERROR|order|700|Order write failed
+bad-row-without-fields
+2026-12-14 10:04:00|WARN|payment|250|Retry scheduled
+2026-12-14 10:05:15|ERROR|catalog|500|Inventory service unavailable
+2026-12-14 10:06:30|INFO|auth|55|Logout accepted
+2026-12-14 10:07:45|ERROR|payment|1100|Settlement mismatch
+2026-12-14 10:08:59|ERROR|catalog|430|Inventory service unavailable
+2026-12-14 10:09:10|INFO|order|210|Order created
+2026-12-14 10:10:20|ERROR|auth|320|Token validation failed
+2026-12-14 10:11:30|ERROR|payment|not-a-number|Invalid duration
+2026-12-14 10:12:40|INFO|catalog|90|Product list loaded
+2026-12-14 10:13:50|ERROR|order|650|Order write failed
