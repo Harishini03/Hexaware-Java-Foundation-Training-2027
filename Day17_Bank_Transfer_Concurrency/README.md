@@ -5,7 +5,7 @@ Demonstrate race conditions and safe balance updates, compare platform and virtu
 
 ## Deliverables
 - `src/Main.java`: runnable concurrency demo with unsafe, synchronized and AtomicLong counters; platform/virtual executor comparison (virtual threads require JDK 21+).
-- `src/TransferDao.java`: JDBC transaction example using debit, credit, commit and rollback.
+- `src/TransferDao.java`: JDBC transaction, CallableStatement stored-procedure call, custom business exception and ConcurrentHashMap account-name cache.
 - `sql/bank.sql`: schema and stored procedure.
 - `output.txt`: representative concurrency output.
 - `design-notes.md`: cache safety, transaction and thread comparison.
@@ -16,12 +16,12 @@ JDK 17:
 javac -d out src/Main.java
 java -cp out Main
 ```
-Virtual-thread section is compiled/run only with JDK 21+; source uses reflection so the JDK 17 demo remains compilable.
+Virtual-thread section is detected at runtime; use JDK 21+ for that part.
 
 ## JDBC setup
 1. Run `sql/bank.sql` in MySQL Workbench.
-2. Add MySQL Connector/J to your project classpath.
+2. Add MySQL Connector/J to the classpath.
 3. Set environment variables `DB_URL`, `DB_USER`, `DB_PASSWORD`; never commit credentials.
-4. Compile TransferDao with Connector/J on the classpath and call `transfer(...)`.
+4. Compile `TransferDao.java` with Connector/J on the classpath and call `transfer(...)` or `transferUsingProcedure(...)`.
 
-The sample SQL procedure is intended for local practice only. Do not use it for real banking.
+The SQL procedure and Java DAO are local learning examples, not production banking software.
