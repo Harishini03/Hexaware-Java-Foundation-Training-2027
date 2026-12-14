@@ -1,0 +1,12 @@
+// Rename this file to BeforeFixReproductionTest.java and run it against BuggyDiscountCalculator.
+// It is intentionally not part of the normal Maven test source set.
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class BeforeFixReproductionTest {
+    @Test
+    void reproducesDoubleApplicationOfLoyaltyDiscount() {
+        assertEquals(720.00,
+            new BuggyDiscountCalculator().payable(1000, 0.20, 0.10), 0.001);
+    }
+}
