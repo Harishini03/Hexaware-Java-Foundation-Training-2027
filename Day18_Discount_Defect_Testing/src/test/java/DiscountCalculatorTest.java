@@ -11,15 +11,15 @@ class DiscountCalculatorTest {
     @BeforeEach void setUp() { calculator = new DiscountCalculator(0.40); }
     @AfterEach void tearDown() { calculator = null; }
 
-    @Test @DisplayName("Coupon and loyalty discounts are combined only once")
+    @Test @Tag("regression") @DisplayName("Coupon and loyalty are applied sequentially, not twice to original amount")
     void combinedDiscountRegression() {
         assertEquals(720.00, calculator.payable(1000, 0.20, 0.10), 0.001);
     }
-    @Test void capPreventsDiscountAboveFortyPercent() {
+    @Test @Tag("smoke") void capPreventsDiscountAboveFortyPercent() {
         assertEquals(600.00, calculator.payable(1000, 0.35, 0.25), 0.001);
     }
-    @ParameterizedTest
-    @CsvSource({"1000,0.10,0.10,800","500,0.20,0.00,400","200,0.00,0.25,150","0,0.10,0.10,0"})
+    @ParameterizedTest @Tag("regression")
+    @CsvSource({"1000,0.10,0.10,810","500,0.20,0.00,400","200,0.00,0.25,150","0,0.10,0.10,0"})
     void calculatesValidCombinations(double amount, double coupon, double loyalty, double expected) {
         assertEquals(expected, calculator.payable(amount, coupon, loyalty), 0.001);
     }
@@ -49,5 +49,9 @@ class DiscountCalculatorTest {
             () -> assertEquals(600, calculator.payable(1000, .80, 0), .001),
             () -> assertEquals(0, calculator.payable(0, .10, .10), .001)
         );
+    }
+    @Test @Disabled("Demonstrates the old bug; enable only when running against BuggyDiscountCalculator")
+    void oldImplementationMustNotBeUsed() {
+        assertEquals(720.00, new BuggyDiscountCalculator().payable(1000, .20, .10), .001);
     }
 }
