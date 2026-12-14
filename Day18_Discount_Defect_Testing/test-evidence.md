@@ -1,19 +1,21 @@
 # Day 18 – Test Evidence
 
-## Reproduce the bug
-For amount 1000, coupon 20% and loyalty 10%:
-- Correct combined discount: 30%; payable = 700.00.
-- Buggy implementation subtracts 200 and then 100 from original amount, giving 700 in this simple case; a more revealing case with sequential percentage semantics should be explicitly defined by product rules.
-- This assignment's fixed implementation applies the sum of the two rates once, capped at 40%.
+## Defect reproduction
+Business rule selected for this exercise: apply the coupon first, then apply the loyalty percentage to the remaining balance.
 
-To demonstrate the defect reliably, the buggy method can be tested with a coupon/loyalty rule where the business expects the second percentage to apply to the remaining amount. For example 20% then 10% of remaining gives 720.00, while the buggy original-base subtraction gives 700.00. The regression test expects 720.00 and fails against BuggyDiscountCalculator.
+For amount 1000, coupon 20% and loyalty 10%:
+- Expected: 1000 × 0.80 × 0.90 = 720.00.
+- Buggy code: subtracts 20% and then subtracts 10% of the original amount, returning 700.00.
+- Regression test expects 720.00, so it fails against BuggyDiscountCalculator for the correct reason.
 
 ## Fixed behavior
-`DiscountCalculator.payable(1000, .20, .10)` returns 700.00 when discounts are additive as configured. If the intended policy is sequential discounts, change the fixed formula to multiply the remaining balance by (1-couponRate)*(1-loyaltyRate), and update tests to 720.00. This repository chooses additive policy; the reproduction test should be aligned to the selected policy before running.
+DiscountCalculator calculates the sequential effective rate and applies the configured maximum cap once. For the same input it returns 720.00. A 35% coupon followed by a 25% loyalty reward would exceed the 40% cap, so the payable amount is 600.00.
 
-## Commands
+## Run
 ```powershell
 mvn test
 mvn verify
 ```
-The JaCoCo HTML report is generated at target/site/jacoco/index.html. No coverage percentage is claimed until executed.
+JaCoCo HTML report: target/site/jacoco/index.html.
+
+No test run or coverage percentage is claimed in this repository until Maven is executed locally.
